@@ -1,9 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:clara_financas/clara_financas.dart';
 
 String entrada(String mensagem) {
   stdout.write(mensagem);
-  final linha = stdin.readLineSync();
+  final linha = stdin.readLineSync(encoding: utf8);
   if (linha == null) exit(0);
   return linha.trim();
 }
@@ -14,6 +15,8 @@ void listar(List<Movimentacao> itens) {
   }
 }
 Future<void> main() async {
+  // Padroniza a entrada e a saída do terminal em UTF-8, inclusive no Windows.
+  stdout.encoding = utf8;
   final g = Gerenciador();
   print('CLARA FINANÇAS — Organize. Planeje. Realize.');
   print('Dados fictícios, armazenados em memória.');
